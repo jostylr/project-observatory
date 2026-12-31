@@ -214,7 +214,7 @@ struct Home: View {
       List(selection: Binding(get: { d.page }, set: { d.navigate($0) })) {
         Section("Workspace") {
           ForEach(SectionID.allCases.prefix(6)) { item in
-            Label(item.rawValue, systemImage: item.icon).tag(item)
+            sidebarButton(item)
               .badge(
                 item == .reviews
                   ? d.pulls.count + d.local.count : item == .today ? d.reminders.count : 0)
@@ -222,7 +222,7 @@ struct Home: View {
         }
         Section("Explore") {
           ForEach(SectionID.allCases.dropFirst(6)) { item in
-            Label(item.rawValue, systemImage: item.icon).tag(item)
+            sidebarButton(item)
           }
         }
       }.navigationSplitViewColumnWidth(min: 185, ideal: 206, max: 255)
@@ -329,6 +329,14 @@ struct Home: View {
     } message: {
       Text(d.message ?? "")
     }
+  }
+  func sidebarButton(_ item: SectionID) -> some View {
+    Button {
+      d.navigate(item)
+    } label: {
+      Label(item.rawValue, systemImage: item.icon).frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+    }.buttonStyle(.plain).tag(item)
   }
   func choose() { if let u = d.choose("Open private catalog") { d.open(u) } }
   func scan() {

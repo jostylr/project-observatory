@@ -216,7 +216,7 @@ struct Sky: View {
       }
       .position(x: center.x, y: center.y + 32)
       ForEach(Array(s.planets.enumerated()), id: \.element.id) { i, p in
-        let angle = 2 * Double.pi * Double(i) / Double(s.planets.count) - 0.5
+        let angle = 2 * Double.pi * Double(i) / Double(s.planets.count) - 1.03
         Button {
           d.selected = p
         } label: {
@@ -229,7 +229,7 @@ struct Sky: View {
           x: center.x + cos(angle) * 77 * scale, y: center.y + sin(angle) * 77 * scale)
       }
       ForEach(Array(s.pulls.enumerated()), id: \.element.id) { i, p in
-        let angle = 2 * Double.pi * Double(i) / Double(s.pulls.count) + 0.65
+        let angle = 2 * Double.pi * Double(i) / Double(s.pulls.count) + 0.92
         Button {
           d.review = p
         } label: {
