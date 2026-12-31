@@ -93,7 +93,8 @@ package struct Catalog {
     let rows = try fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil).filter {
       $0.pathExtension == "json"
     }.map { url -> Record in
-      guard url.resolvingSymlinksInPath().path == url.path else {
+      let flags = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
+      guard flags.isRegularFile == true, flags.isSymbolicLink != true else {
         throw Problem("Unexpected link at \(url.lastPathComponent)")
       }
       do {
@@ -153,6 +154,11 @@ package struct Catalog {
       old == nil || (old!.kind == item.kind && old!.kind != .activity && item.revision > 0)
     else {
       throw Problem("Stale revision or immutable report. Reload and retry, or append a correction.")
+    }
+    if item.kind == .todo && item.stage == .done && old?.stage != .done
+      && !rows.unresolved(item).isEmpty
+    {
+      throw Problem("Finish the prerequisites before marking this to-do complete.")
     }
     var result = item
     result.title = result.title.clean
