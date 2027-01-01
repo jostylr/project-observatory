@@ -1,0 +1,21 @@
+[Unit]
+Description=Observatory read-only GitHub monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=obsrelay
+WorkingDirectory=/opt/obsrelay
+StateDirectory=obsrelay
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/local/bin/bun /opt/obsrelay/server.ts /var/lib/obsrelay/state.sqlite /etc/obsrelay/worker.token /etc/obsrelay/viewer.token
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

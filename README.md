@@ -1,6 +1,10 @@
 # Project Observatory
 
-A native Mac workspace for people coordinating software projects with agents. Browse ready work, keep an activity log, and review GitHub pull requests. A separate local folder holds your catalog. The app has no hosted backend or AI subscription requirement.
+A native Mac workspace for people coordinating software projects with agents. Browse ready work, keep an activity log, and review GitHub pull requests. A separate local folder holds your catalog. The Mac app runs independently of hosting and AI subscriptions.
+
+## Optional coordinator and worker
+
+The [setup guide](relay/SETUP.md) walks through a local trial, a small Ubuntu server, a separate Mac worker account and a personal read-only terminal view. This prototype compares Git commits only. The [implementation plan](relay/DEVELOPMENT.md) covers native status, permissions, delegation, T3 Code and Oh My Pi. See the [overall plan](PLAN.md) for how they fit together.
 
 ## Run
 
