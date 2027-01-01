@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>org.observatory.worker</string>
+  <key>ProgramArguments</key><array>
+    <string>/Users/observatory/.bun/bin/bun</string>
+    <string>/Users/observatory/.obsrelay/client.ts</string>
+    <string>worker</string>
+    <string>https://relay.example.org</string>
+    <string>/Users/observatory/.obsrelay/worker.token</string>
+    <string>/Users/observatory/Development/project-observatory</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>StandardErrorPath</key><string>/Users/observatory/.obsrelay/error.log</string>
+  <key>StandardOutPath</key><string>/Users/observatory/.obsrelay/worker.log</string>
+</dict></plist>
