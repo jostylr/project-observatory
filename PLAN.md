@@ -6,7 +6,7 @@ An agent joining tomorrow should recover the rationale, evidence and next action
 
 ## Boundaries
 
-The public application repository owns the software and format. A separate private Git repository owns the user's project records. GitHub PRs provide a reviewable envelope for several related commits. Agents working elsewhere can propose record changes there using ordinary branches. Local changes stay local until reviewed and committed. The core works offline without a hosted service or agent runtime. No automatic publishing or background merges. Remote execution and scheduling are optional future capabilities.
+The public application repository owns the software and format. A separate private Git repository owns the user's project records. GitHub PRs provide a reviewable envelope for several related commits. Agents working elsewhere can propose record changes there using ordinary branches. Local changes stay local until reviewed and committed. The core works offline without a hosted service or agent runtime. No automatic publishing or background merges. The optional relay schedules read-only commit comparisons. General remote execution remains future work.
 
 A project can have zero or several repositories. A repository can serve several projects. The first projects are this app and Git Inbox, which remains responsible for local approvals. The private management repository belongs to the first project. Track work that is unrelated to any repository as well.
 
@@ -20,7 +20,7 @@ A project can have zero or several repositories. A repository can serve several 
 
 ## Observatory agent and delegation
 
-This is a roadmap. The prototype already has `observe`, stdio MCP and a Git-backed catalog. It does not yet enforce per-project MCP access or run a dispatcher.
+This is a roadmap. The prototype already has `observe`, stdio MCP and a Git-backed catalog. It does not yet enforce per-project MCP access or dispatch AI work.
 
 The Observatory agent helps the owner decide what to do next and delegates bounded work to other agents. The catalog holds the rationale, dependencies, decisions and evidence across providers. A thread link is useful for resuming work, but the next agent should be able to proceed without it.
 
@@ -48,15 +48,26 @@ Use a single dispatcher for each queue initially. A revision check in one checko
 4. **Multiple workers.** Add bounded parallel investigations, dependency ordering and independent review. Evaluate [Pi](https://pi.dev/) for the coordinator and [Oh My Pi](https://github.com/can1357/oh-my-pi) as a worker. Test its ACP command with T3 Code separately from built-in Pi support. Consider direct RPC only if it adds needed capabilities. Keep providers replaceable.
 5. **Optional unattended operation.** Start with on-demand runs. Later allow scheduled read-only briefings and approved queues. Use T3 Code for phone access where useful. Retain GitHub-only handoffs when all personal machines are offline. Avoid building a second remote desktop, chat service or scheduler where existing tools suffice.
 
-### Host pilot
+### Deployment and responsibilities
 
-Use hosted models first. Test on an existing Mac before buying hardware. Keep a Mac available for Xcode and native app checks. Before proposing a Linux coordinator, build and test the CLI, SQLite search, locking and MCP independently of the macOS UI. A Linux worker can separately use a scoped brief and return a PR without running Observatory.
+[Setup and operation](relay/SETUP.md) · [Development sequence and acceptance tests](relay/DEVELOPMENT.md)
 
-Start with one job on a dedicated non-production host. Measure idle and peak memory, CPU, disk growth from worktrees and caches, task duration and model usage. Test loss of network, restart, budget exhaustion and cancellation before raising concurrency. Alert the owner for decisions, failed checks and uncertain runs. Batch routine successes.
+Use the existing MacBook Pro as the first worker. Budget $6/month for a separate Ubuntu Droplet (1 vCPU, 1 GiB RAM, 25 GiB disk). Keep builds, source trees, developer credentials and AI sessions on the Mac. No Linux port of the Swift app is required for this split.
+
+| Location | Prototype | Intended role |
+| --- | --- | --- |
+| Droplet | Bun, Hono and SQLite poll one public branch, queue a comparison and serve status | Monitor authorized changes, enforce queue policy, track leases and summarize events while laptops sleep |
+| Standard macOS development account | Outbound worker compares a local commit with the requested SHA | Supervise isolated worktrees, tests and cloud-backed agents within local limits |
+| Personal macOS account | Read-only status CLI alongside the existing offline app | Swift overview, proposal review and explicit approvals |
+| GitHub | Public main branch as a test signal | Code and catalog PRs, evidence and reviewed changes |
+
+The coordinator makes deterministic decisions. The future Observatory agent runs on the worker initially. It reasons over scoped project context and proposes assignments. A separate policy check determines what may run. T3 Code can provide interactive direction and resume links. Oh My Pi is a candidate for running a model with development tools. Neither is required for synchronization.
+
+The Mac initiates every session. When offline it leaves work pending. On return it reconciles prior runs before accepting more. Keep operational state in SQLite and durable knowledge in the private catalog. The personal app can be closed without stopping coordination. Begin with one worker, measure memory and battery impact and retain the option to add Linux workers later.
 
 ## Beyond the prototype
 
-Prioritize feedback from real use. Add selective notifications, durable offline GitHub snapshots, file event observation for very large collections, head-specific check history, richer graph layout and history, and a diff and branch workflow for the private records themselves. Explore opt-in post-turn suggestions with redaction and explicit human review. Defer a network service until Git-based coordination proves insufficient.
+Prioritize feedback from real use. Add selective notifications, durable offline GitHub snapshots, file event observation for very large collections, head-specific check history, richer graph layout and history, and a diff and branch workflow for the private records themselves. Explore opt-in post-turn suggestions with redaction and explicit human review. Keep the relay optional and use Git for durable handoffs even when it is unavailable.
 
 ## Acceptance journey
 
